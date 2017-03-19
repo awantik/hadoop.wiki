@@ -13,3 +13,22 @@ Write-Once-Ready-Many access model for files stored in HDFS. File once created, 
  
 * Moving computation is cheaper than moving Data
 Computation is faster when the computation is happening in same datanode where your data is living. This minimized network congestion
+
+##### How to change replication factor for a file
+This will change replication factor of a file aalready in HDFS.
+Master Node periodically checks if replication factor of a block is sufficient. If not, it will create few blocks.
+hadoop fs -setrep -R -w 12 file_in_hdfs
+
+### Namenode & DataNode
+* HDFS has master/slave architecture
+* HDFS cluster consists of single Namenode/Master & multiple datanodes/salve nodes
+* Namenode & Datanode are pieces of software running on commodity machines.
+* These machines will be running Linux OS -Free.
+* HDFS is built using Java. So, they on anything where Java can run.
+* A typical deployment will have dedicated machine for namenode.
+
+### File System Namespace
+* HDFS supports traditional hierarchical file org - folders & sub folders
+* HDFS does not support hard link or soft link
+
+
