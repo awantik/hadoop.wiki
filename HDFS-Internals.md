@@ -31,4 +31,16 @@ hadoop fs -setrep -R -w 12 file_in_hdfs
 * HDFS supports traditional hierarchical file org - folders & sub folders
 * HDFS does not support hard link or soft link
 
+### Data Replication
+* HDFS is designed to store large files across different machines.
+* Stores file as sequence of blocks
+* HDFS replicates the blocks for fault tolerance.
+* Block size & replication factor are configurable per file.
+* All blocks except the last block will be of same size
+* Replication factor can be specified at file creation time & can be changed later.
+* Files in HDFS are write-once( except for append & truncate ) & have strictly one writer.
+* Namenode takes all decisions regarding replication of blocks.
+* Namenode periodically receives a Hearbeat (Datanode is functioning properly) & Blockreport (Contains list of all blocks o  n datanode)   
+
+
 
