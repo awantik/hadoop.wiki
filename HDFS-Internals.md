@@ -42,5 +42,9 @@ hadoop fs -setrep -R -w 12 file_in_hdfs
 * Namenode takes all decisions regarding replication of blocks.
 * Namenode periodically receives a Hearbeat (Datanode is functioning properly) & Blockreport (Contains list of all blocks o  n datanode)   
 
+Namenode ( Filename, numReplicas, block-ids, ... )
+Filename - /users/awantik/data/part-0, r:2 {1,3},
+Filename - /users/awantik/data/part-1, r:3 {2,4,5},
 
-
+### Replica Placement
+* Placement of replica very import & distinguishes from other distributed system
